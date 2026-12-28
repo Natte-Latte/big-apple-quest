@@ -1,8 +1,8 @@
 /* Orders: every cab has a real route from where it is, to a pickup, to a drop-off. Off screen it moves by the clock; on screen it is a real car in traffic. */
 const TRIP = { sedan: 40, checker: 45, van: 50, suv: 60, limo: 70, decker: 85, hyper: 100 }; // seconds for an average order
 const PACE = 8.6, DWELL = 2, DW = PACE * DWELL; // metres a second including red lights, and seconds at each stop
-const plain = e => !e.bridge && !e.island && e.a.k < SP && e.b.k < SP && e.len > 60, far2 = (e, n) => e.a === n ? e.b : e.a, serves = (x, z) => { const q = zoneAt(x, z); return q && served(q); };
-const midServed = e => serves((e.a.x + e.b.x) / 2, (e.a.z + e.b.z) / 2), curb = e => rnd(20, Math.max(21, e.len - 38));
+const plain = e => !e.bridge && !e.island && e.a.k < SP && e.b.k < SP && e.len - ins(e, e.a) - ins(e, e.b) > 26, far2 = (e, n) => e.a === n ? e.b : e.a, serves = (x, z) => { const q = zoneAt(x, z); return q && served(q); };
+const midServed = e => serves((e.a.x + e.b.x) / 2, (e.a.z + e.b.z) / 2), curb = e => { const i = Math.max(ins(e, e.a), ins(e, e.b)); return rnd(i + 5, Math.max(i + 6, e.len - i - 11)); };
 const placeIn = () => { const z = ZONES.find(q => q.id === pick(G.zones)) || ZONES[0]; return z.short || z.name; };
 function placeName(e, d, s) { const [x, z] = lanePos(e, d, s, 1), l = LANDMARKS.find(l => dist(l.stop.x, l.stop.z, x, z) < 80); return l ? l.name : streetName(x, z); }
 // a cab with nothing to do starts near the middle of one of your areas
@@ -40,16 +40,16 @@ function away(d, now) {
 
 /* ---------- your cabs as cars in traffic ---------- */
 function addCabs() { // put a cab on the street when its route comes near the view
-  if (G.mode === 'title' || G.far) return; for (const o of G.orders) { if (carOf(o)) continue; const p = orderAt(o); if (!p || dist(p.x, p.z, P.x, P.z) > 195 || G.mode !== 'company' && dist(p.x, p.z, P.x, P.z) < 14) continue; const q = geo(o), v = q.E[p.i], stop = p.st & 1, s = stop ? p.s : clamp(p.s, 10, v.e.len - 10); cars = cars.filter(c => c.o || dist(c.x, c.z, p.x, p.z) > 9);
+  if (G.mode === 'title' || G.far) return; for (const o of G.orders) { if (carOf(o)) continue; const p = orderAt(o); if (!p || dist(p.x, p.z, P.x, P.z) > 195 || G.mode !== 'company' && dist(p.x, p.z, P.x, P.z) < 14) continue; const q = geo(o), v = q.E[p.i], stop = p.st & 1, A = ins(v.e, v.e.a), B = ins(v.e, v.e.b), s = stop ? p.s : clamp(p.s, (v.d > 0 ? A : B) + .5, v.e.len - (v.d > 0 ? B : A) - .5); cars = cars.filter(c => c.o || dist(c.x, c.z, p.x, p.z) > 9);
     const c = makeCar(v.e, v.d, s, 1); Object.assign(c, { m: o.m, col: color(), cab: true, own: 1, lane: 1, top: 17, o, i: p.i, pk: p.st > 1 ? 1 : 0, at: stop, hold: stop ? p.left : 0, fin: 0, seen: Date.now(), v: stop ? 0 : 9 }); [c.x, c.z] = lanePos(v.e, v.d, s, 1); c.a = Math.atan2(v.e.dx * v.d, v.e.dz * v.d); cars.push(c); }
 }
 // follow the route; returns the highest speed allowed, or -1 to take the car off the street
 function driveOrder(c, dt) {
   const o = c.o, q = geo(o), now = Date.now(); if (!q || !G.orders.includes(o) || now - c.seen > 1500 || !q.E[c.i]) return -1; c.seen = now; let lim = 99; const last = c.i === q.last, st = !c.pk && c.i === 1 ? q.ps : c.pk && last ? q.ds : null;
   if (!c.turn) { const n = q.E[c.i + 1], dx = c.e.dx * c.dir, dz = c.e.dz * c.dir; let lane = 1; if (st == null && n && dx * n.e.dz * n.d - dz * n.e.dx * n.d < -.5) lane = 0;
-    if (lane !== c.lane && !c.plan?.go && !c.at && c.s > 11 && c.e.len - c.s > 30 && !cars.some(k => k !== c && k.e === c.e && k.dir === c.dir && k.lane === lane && Math.abs(k.s - c.s) < 9)) { const a = lanePos(c.e, c.dir, c.s, c.lane), b = lanePos(c.e, c.dir, c.s, lane); c.ox += a[0] - b[0]; c.oz += a[1] - b[1]; c.lane = lane; c.plan = null; }
+    if (lane !== c.lane && !c.plan?.go && !c.at && c.s > 11 && c.e.len - c.s > ins(c.e, c.dir > 0 ? c.e.b : c.e.a) + 14 && !cars.some(k => k !== c && k.e === c.e && k.dir === c.dir && k.lane === lane && Math.abs(k.s - c.s) < 9)) { const a = lanePos(c.e, c.dir, c.s, c.lane), b = lanePos(c.e, c.dir, c.s, lane); c.ox += a[0] - b[0]; c.oz += a[1] - b[1]; c.lane = lane; c.plan = null; }
     if (st != null) { const gap = st - c.s, wx = c.x - dz * 4.8, wz = c.z + dx * 4.8; if (gap > .5 && !c.at) lim = Math.max(1.4, gap * 1.1); else { lim = 0; if (!c.at) { c.at = 1; c.hold = DWELL; if (inView(c.x * S, c.z * S, 60)) { sfx('door'); peds.push(c.pk ? { x: c.x, z: c.z, look: o.look, go: [wx - dz * 3, wz + dx * 3], wait: .3, life: 3 } : { x: wx, z: wz, look: o.look, go: [c.x, c.z], wait: .3, life: 1.4 }); } } else if ((c.hold -= dt) <= 0) { if (c.pk) c.fin = 1; else { c.pk = 1; c.at = 0; } } } } }
-  const D = q.E[c.i].D + (c.turn ? c.e.len - 9.5 + c.turn.t * 19 : c.s) - q.s0, part = c.at ? DW * clamp(1 - c.hold / DWELL, 0, 1) : 0, u = Math.max(0, D) + (c.pk ? DW : 0) + part; o.s = c.fin ? now - o.d * 1000 - 5 : now - Math.min(.995, u / q.U) * o.d * 1000; return lim;
+  const D = q.E[c.i].D + (c.turn ? lerp(c.e.len - ins(c.e, c.dir > 0 ? c.e.b : c.e.a), c.e.len + c.turn.to, c.turn.t) : c.s) - q.s0, part = c.at ? DW * clamp(1 - c.hold / DWELL, 0, 1) : 0, u = Math.max(0, D) + (c.pk ? DW : 0) + part; o.s = c.fin ? now - o.d * 1000 - 5 : now - Math.min(.995, u / q.U) * o.d * 1000; return lim;
 }
 
 /* ---------- watching one cab ---------- */
@@ -59,7 +59,7 @@ function nextCab(d) { const l = [...G.orders].filter(geo).sort((a, b) => a.id - 
 function stopWatching() { if (co.f) { co.f = 0; hudTick(); } }
 function followCab() { const o = watched(); if (!o) { co.f = 0; return; } const p = carOf(o) || orderAt(o); if (p) { co.x = p.x; co.z = p.z; } }
 function orderLine(o, c) { // the streets still to drive, and the next stop
-  const q = geo(o), p = c ? { i: c.i, s: c.s, st: c.pk ? 2 : 0 } : orderAt(o); if (!q || !p) return null; const st = p.st < 2 ? 0 : 1, end = st ? q.last : 1, l = [c ? [c.x, c.z] : [p.x, p.z]]; for (let i = p.i; i <= end; i++) { const v = q.E[i], s = i === p.i ? p.s : 0, e = i === end ? (st ? q.ds : q.ps) : v.e.len - 9.5; if (e > s + 1 && !(i === p.i && c?.turn)) { if (i > p.i) l.push(lanePos(v.e, v.d, Math.min(9.5, e), 1)); l.push(lanePos(v.e, v.d, e, 1)); } } const v = q.E[end], s = st ? q.ds : q.ps, [x, z] = lanePos(v.e, v.d, s, 1), dx = v.e.dx * v.d, dz = v.e.dz * v.d; return { l, x, z, wx: x - dz * 4.8, wz: z + dx * 4.8, st };
+  const q = geo(o), p = c ? { i: c.i, s: c.s, st: c.pk ? 2 : 0 } : orderAt(o); if (!q || !p) return null; const st = p.st < 2 ? 0 : 1, end = st ? q.last : 1, l = [c ? [c.x, c.z] : [p.x, p.z]]; for (let i = p.i; i <= end; i++) { const v = q.E[i], s = i === p.i ? p.s : 0, e = i === end ? (st ? q.ds : q.ps) : v.e.len - ins(v.e, v.d > 0 ? v.e.b : v.e.a); if (e > s + 1 && !(i === p.i && c?.turn)) { if (i > p.i) l.push(lanePos(v.e, v.d, Math.min(ins(v.e, v.d > 0 ? v.e.a : v.e.b), e), 1)); l.push(lanePos(v.e, v.d, e, 1)); } } const v = q.E[end], s = st ? q.ds : q.ps, [x, z] = lanePos(v.e, v.d, s, 1), dx = v.e.dx * v.d, dz = v.e.dz * v.d; return { l, x, z, wx: x - dz * 4.8, wz: z + dx * 4.8, st };
 }
 function drawWatch() { const o = watched(), q = o && orderLine(o, carOf(o)); if (!q) return; g.lineJoin = g.lineCap = 'round'; for (const [w, c] of [[16, 'rgba(36,26,48,.55)'], [9, q.st ? '#ff7ab8' : '#ffd23e']]) { g.beginPath(); q.l.forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo'](x * S, z * S)); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } oval(q.x * S, q.z * S, 24, 17, 'rgba(255,255,255,.35)', 0, 4); }
 function watchSign() { const o = watched(), c = o && carOf(o), q = o && !(c && c.at) && orderLine(o, c); if (q) bubble(q.wx * S, q.wz * S - 58 + Math.sin(G.t * 4) * 4, q.st ? 'Drop off' : 'Pick up', q.st ? '#ff9ac8' : '#ffd23e'); }
