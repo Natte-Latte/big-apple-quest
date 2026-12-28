@@ -4,6 +4,7 @@ A 2D idle game about running a New York taxi company. Play it here: https://natt
 
 - Buy cabs and cab slots, and open service in 11 areas of the city
 - Every cab takes one order at a time and is paid in a lump when the trip is done
+- Watch any cab drive to its pickup and drop-off, live in traffic
 - Orders keep coming while the game is closed, and progress saves on your device
 - Tap people waving for extra fares, or drive any of your cabs yourself
 - New York at its real size: all five boroughs, true coastlines and neighborhoods, 23 bridges
@@ -29,7 +30,8 @@ Everything is drawn in code, with no image files or libraries. Open `index.html`
 | `world.js` | The city, block by block |
 | `game.js` | Driving, passengers, traffic and the ferry |
 | `police.js` | Traffic laws, chases and arrests |
-| `idle.js` | The company: cabs, slots, areas, upgrades and earnings while away |
+| `idle.js` | The company: cabs, slots, areas and upgrades |
+| `orders.js` | Cab orders, their routes, and watching a cab work |
 | `ui.js` | Menus, touch controls and sound |
 
 Coastlines and neighborhoods come from New York City open data (borough boundaries and
