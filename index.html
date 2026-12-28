@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1b2340">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Big Apple Taxi</title>
-<meta name="claude:search" content="Big Apple Taxi, an idle game about running a New York cab company. Buy cabs and cab slots, open service in every borough and earn money even while the game is closed. You can also drive the cabs yourself around a full 2D map, dodge the police and take the ferry to the Statue of Liberty. Made for phones.">
-<link rel="stylesheet" href="style.css?v=7">
+<meta name="claude:search" content="Big Apple Taxi, an idle game about running a New York cab company. Buy cabs and cab slots, open service in every borough and earn money even while the game is closed. Go underground to open all 26 lines of the subway and buy trains. You can also drive the cabs yourself around a full 2D map, dodge the police and take the ferry to the Statue of Liberty. Made for phones.">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -21,7 +21,7 @@
     <button id="boost"><i id="boostbar"></i><span>Boost</span></button><button id="brake"><span>Brake</span></button><button id="gas"><span>Gas</span></button><button id="drift"><span>Drift</span></button><button id="horn"><span>Honk</span></button>
   </div>
   <button id="zone" class="big" hidden></button>
-  <div id="bar"><div class="top"><button id="zoomBtn">Whole city</button><button id="rush"><b>Rush hour</b><span id="rushText"></span></button></div><div id="watch" hidden><button id="wPrev" aria-label="Previous cab"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><div><b id="wName"></b><span id="wText"></span><i><u id="wDone"></u></i></div><button id="wNext" aria-label="Next cab"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button id="wStop">Done</button></div><div class="tabs"><button id="bCabs">Cabs</button><button id="bCity">City</button><button id="bDrive">Drive</button><button id="bUps">Upgrades</button><button id="bMore">More</button></div></div>
+  <div id="bar"><div class="top"><button id="zoomBtn">Whole city</button><button id="subBtn"><svg viewBox="0 0 24 24"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM4 11h16M8.5 14.5h.01M15.5 14.5h.01M8 18l-2 3M16 18l2 3"/></svg>Subway</button></div><div id="watch" hidden><button id="wPrev" aria-label="Previous cab"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><div><b id="wName"></b><span id="wText"></span><i><u id="wDone"></u></i></div><button id="wNext" aria-label="Next cab"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button id="wStop">Done</button></div><div class="tabs" id="sbar"><button id="sUp">Back to the city</button><button id="sLines">Lines and trains</button></div><div class="tabs" id="cbar"><button id="bCabs">Cabs</button><button id="bCity">City</button><button id="bDrive">Drive</button><button id="bUps">Upgrades</button><button id="bMore">More</button></div></div>
   <button id="act" class="big" hidden>Take the ferry</button><button id="skip" class="big" hidden>Skip the ride</button>
 </div>
 <div id="title" class="screen"><div><h1><span>Big Apple</span>Taxi</h1><p>Build the cab company that moves New York.</p><button id="go" class="big">Start driving</button><p id="savedline"></p></div></div>
@@ -30,19 +30,21 @@
 <div id="away" class="screen" hidden><div class="card"><h2>Welcome back, boss</h2><p id="awayAmt"></p><p id="awayText"></p><button id="awayOk" class="big">Collect</button></div></div>
 <div id="panel" class="screen" hidden><div id="pbox"><div id="phead"><b id="pcash"></b><button id="closeBtn" class="buy">Back to driving</button></div><div id="tabs"></div><div id="pbody"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="art.js?v=7"></script>
-<script src="sprites.js?v=7"></script>
-<script src="buildings.js?v=7"></script>
-<script src="nyc.js?v=7"></script>
-<script src="map.js?v=7"></script>
-<script src="cars.js?v=7"></script>
-<script src="world.js?v=7"></script>
-<script src="street.js?v=7"></script>
-<script src="city.js?v=7"></script>
-<script src="game.js?v=7"></script>
-<script src="police.js?v=7"></script>
-<script src="idle.js?v=7"></script>
-<script src="orders.js?v=7"></script>
-<script src="ui.js?v=7"></script>
+<script src="art.js?v=8"></script>
+<script src="sprites.js?v=8"></script>
+<script src="buildings.js?v=8"></script>
+<script src="nyc.js?v=8"></script>
+<script src="map.js?v=8"></script>
+<script src="cars.js?v=8"></script>
+<script src="world.js?v=8"></script>
+<script src="street.js?v=8"></script>
+<script src="city.js?v=8"></script>
+<script src="game.js?v=8"></script>
+<script src="police.js?v=8"></script>
+<script src="idle.js?v=8"></script>
+<script src="orders.js?v=8"></script>
+<script src="subway-data.js?v=8"></script>
+<script src="subway.js?v=8"></script>
+<script src="ui.js?v=8"></script>
 </body>
 </html>

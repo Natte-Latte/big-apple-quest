@@ -6,6 +6,8 @@ A 2D idle game about running a New York taxi company. Play it here: https://natt
 - Every cab takes one order at a time and is paid in a lump when the trip is done
 - Watch any cab drive to its pickup and drop-off, live in traffic
 - Orders keep coming while the game is closed, and progress saves on your device
+- Go underground and the city gives way to the whole subway: 450 real stations on 26 lines
+- Open lines, buy trains and make them longer, then ride along with any train
 - Drive any of your cabs yourself
 - New York at its real size: all five boroughs, true coastlines and neighborhoods, 23 bridges
 - No two blocks alike: slanting avenues, triangles, L shapes, plazas, markets, courts and building sites
@@ -35,9 +37,12 @@ Everything is drawn in code, with no image files or libraries. Open `index.html`
 | `police.js` | Traffic laws, chases and arrests |
 | `idle.js` | The company: cabs, slots, areas and upgrades |
 | `orders.js` | Cab orders, their routes, and watching a cab work |
+| `subway-data.js` | Every subway station and line, packed small |
+| `subway.js` | The subway: tracks, stations, trains and the train shop |
 | `ui.js` | Menus, touch controls and sound |
 
 Coastlines and neighborhoods come from New York City open data (borough boundaries and
-2020 neighborhood areas). Streets are made up, but the big avenues run close to where they really do.
+2020 neighborhood areas). Subway stations are at their real
+places, from the open station list in [MTAPI](https://github.com/jonthornton/MTAPI), with the middle of the map drawn larger. Streets are made up, but the big avenues run close to where they really do.
 
 The earlier role-playing game, Big Apple Quest, is in this repository's history.
