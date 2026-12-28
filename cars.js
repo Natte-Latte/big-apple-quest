@@ -47,12 +47,12 @@ function carPic(m, col, a, taxi, steps = 48) { let i = Math.round(a / TAU * step
 
 /* ---------- the taxis you can own ---------- */
 const TAXIS = [
-  { id: 'sedan', name: 'City Sedan', seats: 3, mph: 60, price: 0, text: 'A trusty yellow cab.' },
-  { id: 'checker', name: 'Checker Classic', seats: 4, mph: 70, price: 400, text: 'Round, roomy and shiny.' },
-  { id: 'van', name: 'Family Van', seats: 6, mph: 80, price: 1200, text: 'Room for the whole family.' },
-  { id: 'suv', name: 'Electric SUV', seats: 8, mph: 92, price: 3200, text: 'Quiet, quick and all electric.' },
-  { id: 'limo', name: 'Stretch Limo', seats: 11, mph: 106, price: 7500, text: 'Celebrities pay double in here.' },
-  { id: 'decker', name: 'Double-Decker', seats: 16, mph: 118, price: 16000, text: 'Two floors of happy tourists.' },
-  { id: 'hyper', name: 'Rocket Cab', seats: 20, mph: 145, price: 40000, text: 'The fastest taxi in the world.' }
+  { id: 'sedan', name: 'City Sedan', seats: 3, mph: 60, price: 100, text: 'A trusty yellow cab.' },
+  { id: 'checker', name: 'Checker Classic', seats: 4, mph: 70, price: 600, text: 'Round, roomy and shiny.' },
+  { id: 'van', name: 'Family Van', seats: 6, mph: 80, price: 4500, text: 'Room for the whole family.' },
+  { id: 'suv', name: 'Electric SUV', seats: 8, mph: 92, price: 45000, text: 'Quiet, quick and all electric.' },
+  { id: 'limo', name: 'Stretch Limo', seats: 11, mph: 106, price: 500000, text: 'Celebrities pay double in here.' },
+  { id: 'decker', name: 'Double-Decker', seats: 16, mph: 118, price: 7000000, text: 'Two floors of happy tourists.' },
+  { id: 'hyper', name: 'Rocket Cab', seats: 20, mph: 145, price: 120000000, text: 'The fastest taxi in the world.' }
 ];
 const PAINTS = [['Taxi yellow', '#ffc21f', 0], ['Tomato red', '#e8453c', 150], ['Harbor blue', '#2f8fe0', 150], ['Park green', '#3fae5a', 150], ['Bubblegum', '#ff7ab8', 250], ['Midnight', '#3a3f5e', 250], ['Snow white', '#f2f4f8', 250], ['Liberty mint', '#7fd8bc', 400], ['Real gold', '#e8a92a', 0]];

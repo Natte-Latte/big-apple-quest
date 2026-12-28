@@ -1,14 +1,18 @@
 # Big Apple Taxi
 
-A 2D taxi game set in New York. Play it here: https://natte-latte.github.io/big-apple-quest/
+A 2D idle game about running a New York taxi company. Play it here: https://natte-latte.github.io/big-apple-quest/
 
+- Buy cabs and cab slots, and open service in 11 areas of the city
+- Your cabs keep earning while the game is closed, and progress saves on your device
+- Tap people waving for extra fares, or drive any of your cabs yourself
 - Drive all five boroughs, with 8 bridges and 29 landmarks to find
 - Pick people up, get them there quickly and smoothly, and earn fares and tips
-- Buy seven taxis, each faster and with more seats than the last
+- Seven kinds of cab, each faster and earning more than the last
+- Obey the traffic laws, or lose the police before they arrest you
 - Take the ferry to the Statue of Liberty with your taxi on board
 - Day and night, rain, traffic, radio stations and 40 hidden golden apples
 
-Drag on the left to drive on a phone. On a keyboard, use the arrow keys or WASD,
+Drag anywhere to drive on a phone. On a keyboard, use the arrow keys or WASD,
 Space to drift, Shift to boost, H for the horn, E for the ferry and M for the map.
 
 Everything is drawn in code, with no image files or libraries. Open `index.html` to run it.
@@ -20,6 +24,8 @@ Everything is drawn in code, with no image files or libraries. Open `index.html`
 | `cars.js` | Vehicles, taxis for sale and paint |
 | `world.js` | The city, block by block |
 | `game.js` | Driving, passengers, traffic and the ferry |
+| `police.js` | Traffic laws, chases and arrests |
+| `idle.js` | The company: cabs, slots, areas, upgrades and earnings while away |
 | `ui.js` | Menus, touch controls and sound |
 
 The earlier role-playing game, Big Apple Quest, is in this repository's history.
