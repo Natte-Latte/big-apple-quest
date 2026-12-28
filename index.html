@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16243a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Big Apple Quest</title>
+<meta name="claude:search" content="Big Apple Quest, a 2D action role-playing game set in New York. Pick a class, fight monsters and bosses, do quests, collect gear and pets, and relight the Statue of Liberty’s torch. Colorful cartoon city seen from above, made for phones, also works with a keyboard.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" hidden>
+  <div id="vitals">
+    <canvas id="face" width="104" height="104"></canvas>
+    <div>
+      <div class="bar hp"><i id="hp"></i><span id="hpt"></span></div>
+      <div class="bar mp"><i id="mp"></i></div>
+      <div class="bar xp"><i id="xp"></i></div>
+      <div id="line"><b id="lv"></b><span id="gold"></span></div>
+    </div>
+  </div>
+  <div id="corner"><canvas id="mini" width="168" height="168"></canvas><button id="menuBtn">Menu</button></div>
+  <div id="goal"></div>
+  <div id="bossbar" hidden><b id="bname"></b><div class="bar"><i id="bhp"></i></div></div>
+  <div id="pad">
+    <button id="atk" aria-label="Attack"></button><button id="dodge" aria-label="Dodge"></button>
+    <button id="s0" aria-label="Hot Sauce Blast"></button><button id="s1" aria-label="Italian Ice"></button><button id="s2" aria-label="Third Rail"></button>
+    <button id="pot" aria-label="Eat pizza"></button>
+  </div>
+  <button id="act" hidden></button>
+</div>
+<div id="title" class="screen"><div>
+  <h1>Big Apple Quest</h1>
+  <p>A blackout has put out the Statue of Liberty’s torch. Choose who will light it again.</p>
+  <div id="classes"></div>
+  <button class="big" id="new">Start new game</button><button class="big" id="cont" hidden>Continue</button>
+</div></div>
+
+<div id="talk" class="sheet" hidden><canvas id="tface" width="128" height="128"></canvas><div><h2 id="tname"></h2><p id="ttext"></p><div id="topts"></div></div></div>
+<div id="panel" class="screen" hidden><div id="pbox"><div id="tabs"></div><div id="pbody"></div></div></div>
+
+<div id="toast" role="status"></div>
+
+<script src="art.js"></script>
+<script src="city.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
