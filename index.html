@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Big Apple Taxi</title>
 <meta name="claude:search" content="Big Apple Taxi, an idle game about running a New York cab company. Buy cabs and cab slots, open service in every borough and earn money even while the game is closed. You can also drive the cabs yourself around a full 2D map, dodge the police and take the ferry to the Statue of Liberty. Made for phones.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
-  <div id="top"><div id="purse"><b id="cash"></b><span id="rate"></span><span id="seats"></span></div><div id="wanted" hidden><b id="wstars"></b><span id="wtext"></span><i><u id="wbar"></u></i></div><div id="nav"></div><div id="riders"></div></div>
+  <div id="top"><div id="purse"><b id="cash"></b><span id="rate"></span><span id="seats"></span></div><div id="orders"></div><div id="paid"></div><div id="wanted" hidden><b id="wstars"></b><span id="wtext"></span><i><u id="wbar"></u></i></div><div id="nav"></div><div id="riders"></div></div>
   <div id="corner"><canvas id="mini" width="200" height="200" role="button" aria-label="Open the map"></canvas><button id="menuBtn">Menu</button><button id="office">Office</button><button id="radio"></button></div>
   <div id="dash"><b id="mph">0</b> mph<span id="clock"></span><span id="where"></span></div>
   <div id="pad">
@@ -21,7 +21,7 @@
     <button id="boost"><i id="boostbar"></i><span>Boost</span></button><button id="brake"><span>Brake</span></button><button id="gas"><span>Gas</span></button><button id="drift"><span>Drift</span></button><button id="horn"><span>Honk</span></button>
   </div>
   <button id="zone" class="big" hidden></button>
-  <div id="bar"><button id="rush"><b>Rush hour</b><span id="rushText"></span></button><div><button id="bCabs">Cabs</button><button id="bCity">City</button><button id="bDrive">Drive</button><button id="bUps">Upgrades</button><button id="bMore">More</button></div></div>
+  <div id="bar"><div class="top"><button id="zoomBtn">Whole city</button><button id="rush"><b>Rush hour</b><span id="rushText"></span></button></div><div class="tabs"><button id="bCabs">Cabs</button><button id="bCity">City</button><button id="bDrive">Drive</button><button id="bUps">Upgrades</button><button id="bMore">More</button></div></div>
   <button id="act" class="big" hidden>Take the ferry</button><button id="skip" class="big" hidden>Skip the ride</button>
 </div>
 <div id="title" class="screen"><div><h1><span>Big Apple</span>Taxi</h1><p>Build the cab company that moves New York.</p><button id="go" class="big">Start driving</button><p id="savedline"></p></div></div>
@@ -30,15 +30,17 @@
 <div id="away" class="screen" hidden><div class="card"><h2>Welcome back, boss</h2><p id="awayAmt"></p><p id="awayText"></p><button id="awayOk" class="big">Collect</button></div></div>
 <div id="panel" class="screen" hidden><div id="pbox"><div id="phead"><b id="pcash"></b><button id="closeBtn" class="buy">Back to driving</button></div><div id="tabs"></div><div id="pbody"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="art.js"></script>
-<script src="sprites.js"></script>
-<script src="buildings.js"></script>
-<script src="map.js"></script>
-<script src="cars.js"></script>
-<script src="world.js"></script>
-<script src="game.js"></script>
-<script src="police.js"></script>
-<script src="idle.js"></script>
-<script src="ui.js"></script>
+<script src="art.js?v=5"></script>
+<script src="sprites.js?v=5"></script>
+<script src="buildings.js?v=5"></script>
+<script src="nyc.js?v=5"></script>
+<script src="map.js?v=5"></script>
+<script src="cars.js?v=5"></script>
+<script src="world.js?v=5"></script>
+<script src="city.js?v=5"></script>
+<script src="game.js?v=5"></script>
+<script src="police.js?v=5"></script>
+<script src="idle.js?v=5"></script>
+<script src="ui.js?v=5"></script>
 </body>
 </html>

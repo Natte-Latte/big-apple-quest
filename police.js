@@ -8,7 +8,7 @@ function offense(why) {
   for (let i = cars.length; i--;) { const c = cars[i]; if (c.m === 'police' && LAW.cops.length < COPS[LAW.level] && dist(c.x, c.z, P.x, P.z) < 110) { cars.splice(i, 1); addCop(c.x, c.z, c.a, c.v); } } hud();
 }
 const addCop = (x, z, a, v = 12) => LAW.cops.push({ x, z, a, v, path: null, t: Math.random() * .3, stuck: 0, back: 0, life: 0 });
-function clearLaw(msg) { LAW.level = 0; LAW.cops.forEach(c => { if (inView(c.x * S, c.z * S, 60)) { const o = edgeAt(c.x, c.z); if (o.e.island || o.e.a.k > 90 || o.e.b.k > 90) return; const dir = Math.sin(c.a) * o.e.dx + Math.cos(c.a) * o.e.dz > 0 ? 1 : -1, s = clamp(dir > 0 ? o.s : o.e.len - o.s, 0, o.e.len - 10), n = makeCar(o.e, dir, s, 1), p = lanePos(o.e, dir, s, 1); n.m = 'police'; n.col = '#f2f4f8'; n.cab = false; n.x = c.x; n.z = c.z; n.a = c.a; n.v = 6; n.ox = c.x - p[0]; n.oz = c.z - p[1]; cars.push(n); } }); LAW.cops = []; LAW.bust = LAW.hide = LAW.bad = LAW.found = 0; LAW.free = 4; LAW.box = null; if (msg) { toast(msg); sfx('find'); } hud(); }
+function clearLaw(msg) { LAW.level = 0; LAW.cops.forEach(c => { if (inView(c.x * S, c.z * S, 60)) { const o = edgeAt(c.x, c.z); if (o.e.island || o.e.a.k >= SP || o.e.b.k >= SP) return; const dir = Math.sin(c.a) * o.e.dx + Math.cos(c.a) * o.e.dz > 0 ? 1 : -1, s = clamp(dir > 0 ? o.s : o.e.len - o.s, 0, o.e.len - 10), n = makeCar(o.e, dir, s, 1), p = lanePos(o.e, dir, s, 1); n.m = 'police'; n.col = '#f2f4f8'; n.cab = false; n.x = c.x; n.z = c.z; n.a = c.a; n.v = 6; n.ox = c.x - p[0]; n.oz = c.z - p[1]; cars.push(n); } }); LAW.cops = []; LAW.bust = LAW.hide = LAW.bad = LAW.found = 0; LAW.free = 4; LAW.box = null; if (msg) { toast(msg); sfx('find'); } hud(); }
 
 // is the taxi obeying the rules?
 function watchTaxi(dt) {
@@ -30,7 +30,7 @@ function pushCop(c) { // keep a police car out of buildings and water
   const h = shore(c.x, c.z); if (h < r + 1.2) { const b = onBridge(c.x, c.z, 1); if (b) { const o = -(c.x - b.a.x) * b.dz + (c.z - b.a.z) * b.dx, l = HALF - r, f = clamp(o, -l, l) - o; c.x -= b.dz * f; c.z += b.dx * f; } else { const gx = shore(c.x + .6, c.z) - shore(c.x - .6, c.z), gz = shore(c.x, c.z + .6) - shore(c.x, c.z - .6), n = Math.hypot(gx, gz) || 1; c.x += gx / n * (r + 1.2 - h); c.z += gz / n * (r + 1.2 - h); hit = 1; } } return hit;
 }
 function callCop() { // a new police car joins from a street just out of view
-  for (let i = 0; i < 14; i++) { if (!localEdges.length) return; const e = pick(localEdges); if (e.island || e.a.k > 90 || e.b.k > 90 || e.len < 30) continue; const s = rnd(12, e.len - 12), x = e.a.x + e.dx * s, z = e.a.z + e.dz * s, d = dist(x, z, P.x, P.z); if (d < 60 || d > 190 || inView(x * S, z * S, 60) || LAW.cops.some(c => dist(c.x, c.z, x, z) < 20)) continue; const w = (P.x - x) * e.dx + (P.z - z) * e.dz > 0 ? 1 : -1; addCop(x, z, Math.atan2(e.dx * w, e.dz * w)); return; }
+  for (let i = 0; i < 14; i++) { if (!localEdges.length) return; const e = pick(localEdges); if (e.island || e.a.k >= SP || e.b.k >= SP || e.len < 30) continue; const s = rnd(12, e.len - 12), x = e.a.x + e.dx * s, z = e.a.z + e.dz * s, d = dist(x, z, P.x, P.z); if (d < 60 || d > 190 || inView(x * S, z * S, 60) || LAW.cops.some(c => dist(c.x, c.z, x, z) < 20)) continue; const w = (P.x - x) * e.dx + (P.z - z) * e.dz > 0 ? 1 : -1; addCop(x, z, Math.atan2(e.dx * w, e.dz * w)); return; }
 }
 function moveCops(dt) {
   LAW.cool -= dt; LAW.free -= dt; watchTaxi(dt); if (!LAW.level) return;

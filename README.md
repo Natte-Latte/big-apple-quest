@@ -3,9 +3,11 @@
 A 2D idle game about running a New York taxi company. Play it here: https://natte-latte.github.io/big-apple-quest/
 
 - Buy cabs and cab slots, and open service in 11 areas of the city
-- Your cabs keep earning while the game is closed, and progress saves on your device
+- Every cab takes one order at a time and is paid in a lump when the trip is done
+- Orders keep coming while the game is closed, and progress saves on your device
 - Tap people waving for extra fares, or drive any of your cabs yourself
-- Drive all five boroughs, with 8 bridges and 29 landmarks to find
+- New York at its real size: all five boroughs, true coastlines and neighborhoods, 23 bridges
+- Zoom out from one street corner to the whole city
 - Pick people up, get them there quickly and smoothly, and earn fares and tips
 - Seven kinds of cab, each faster and earning more than the last
 - Obey the traffic laws, or lose the police before they arrest you
@@ -20,12 +22,17 @@ Everything is drawn in code, with no image files or libraries. Open `index.html`
 | File | What it does |
 | --- | --- |
 | `art.js`, `sprites.js`, `buildings.js` | Drawing tools, landmarks and buildings |
-| `map.js` | Coastlines, streets, bridges and routes |
+| `nyc.js` | Real coastlines and neighborhoods, packed small |
+| `map.js` | Streets, bridges, landmarks and routes |
+| `city.js` | The zoomed-out city and the maps |
 | `cars.js` | Vehicles, taxis for sale and paint |
 | `world.js` | The city, block by block |
 | `game.js` | Driving, passengers, traffic and the ferry |
 | `police.js` | Traffic laws, chases and arrests |
 | `idle.js` | The company: cabs, slots, areas, upgrades and earnings while away |
 | `ui.js` | Menus, touch controls and sound |
+
+Coastlines and neighborhoods come from New York City open data (borough boundaries and
+2020 neighborhood areas). Streets are a simplified grid.
 
 The earlier role-playing game, Big Apple Quest, is in this repository's history.
