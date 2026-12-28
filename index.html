@@ -3,49 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16243a">
+<meta name="theme-color" content="#1b2340">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Big Apple Quest</title>
-<meta name="claude:search" content="Big Apple Quest, a 2D action role-playing game set in New York. Pick a class, fight monsters and bosses, do quests, collect gear and pets, and relight the Statue of Liberty’s torch. Colorful cartoon city seen from above, made for phones, also works with a keyboard.">
+<title>Big Apple Taxi</title>
+<meta name="claude:search" content="Big Apple Taxi, a 2D driving game set in New York. Drive a taxi around all five boroughs, pick up passengers, earn money for bigger and faster taxis, cruise past the screens of Times Square and take the ferry to the Statue of Liberty. Seen from above, made for phones, also works with a keyboard.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="c"></canvas>
-
 <div id="hud" hidden>
-  <div id="vitals">
-    <canvas id="face" width="104" height="104"></canvas>
-    <div>
-      <div class="bar hp"><i id="hp"></i><span id="hpt"></span></div>
-      <div class="bar mp"><i id="mp"></i></div>
-      <div class="bar xp"><i id="xp"></i></div>
-      <div id="line"><b id="lv"></b><span id="gold"></span></div>
-    </div>
-  </div>
-  <div id="corner"><canvas id="mini" width="168" height="168"></canvas><button id="menuBtn">Menu</button></div>
-  <div id="goal"></div>
-  <div id="bossbar" hidden><b id="bname"></b><div class="bar"><i id="bhp"></i></div></div>
+  <div id="top"><div id="purse"><b id="cash"></b><span id="rate"></span><span id="seats"></span></div><div id="nav"></div><div id="riders"></div></div>
+  <div id="corner"><canvas id="mini" width="200" height="200" role="button" aria-label="Open the map"></canvas><button id="menuBtn">Menu</button><button id="radio"></button></div>
+  <div id="dash"><b id="mph">0</b> mph<span id="clock"></span><span id="where"></span></div>
   <div id="pad">
-    <button id="atk" aria-label="Attack"></button><button id="dodge" aria-label="Dodge"></button>
-    <button id="s0" aria-label="Hot Sauce Blast"></button><button id="s1" aria-label="Italian Ice"></button><button id="s2" aria-label="Third Rail"></button>
-    <button id="pot" aria-label="Eat pizza"></button>
+    <div id="stick"><i></i></div>
+    <button id="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    <button id="boost"><i id="boostbar"></i><span>Boost</span></button><button id="brake"><span>Brake</span></button><button id="gas"><span>Gas</span></button><button id="drift"><span>Drift</span></button><button id="horn"><span>Honk</span></button>
   </div>
-  <button id="act" hidden></button>
+  <button id="act" class="big" hidden>Take the ferry</button><button id="skip" class="big" hidden>Skip the ride</button>
 </div>
-<div id="title" class="screen"><div>
-  <h1>Big Apple Quest</h1>
-  <p>A blackout has put out the Statue of Liberty’s torch. Choose who will light it again.</p>
-  <div id="classes"></div>
-  <button class="big" id="new">Start new game</button><button class="big" id="cont" hidden>Continue</button>
-</div></div>
-
-<div id="talk" class="sheet" hidden><canvas id="tface" width="128" height="128"></canvas><div><h2 id="tname"></h2><p id="ttext"></p><div id="topts"></div></div></div>
-<div id="panel" class="screen" hidden><div id="pbox"><div id="tabs"></div><div id="pbody"></div></div></div>
-
+<div id="title" class="screen"><div><h1><span>Big Apple</span>Taxi</h1><p>All of New York is waiting for a ride.</p><button id="go" class="big">Start driving</button><p id="savedline"></p></div></div>
+<div id="sail" class="screen" hidden><div class="card"><h2>Where to?</h2><p>The ferry is free, and your taxi comes along.</p><div id="sailopts"></div></div></div>
+<div id="panel" class="screen" hidden><div id="pbox"><div id="phead"><b id="pcash"></b><button id="closeBtn" class="buy">Back to driving</button></div><div id="tabs"></div><div id="pbody"></div></div></div>
 <div id="toast" role="status"></div>
-
 <script src="art.js"></script>
-<script src="city.js"></script>
+<script src="sprites.js"></script>
+<script src="buildings.js"></script>
+<script src="map.js"></script>
+<script src="cars.js"></script>
 <script src="world.js"></script>
 <script src="game.js"></script>
 <script src="ui.js"></script>
